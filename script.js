@@ -458,10 +458,12 @@
     link.setAttribute('data-locale-switcher', '');
     link.setAttribute('aria-label', locale === 'en' ? 'Switch to French' : 'Switch to English');
     link.title = locale === 'en' ? 'Switch to French' : 'Passer en anglais';
-    link.innerHTML = '<span class="locale-option ' + (locale === 'fr' ? 'is-active' : '') + '">FR</span><span class="locale-divider">/</span><span class="locale-option ' + (locale === 'en' ? 'is-active' : '') + '">EN</span>';
+    link.innerHTML = '<span class="locale-option ' + (locale === 'fr' ? 'is-active' : '') + '" aria-label="Français"><svg class="locale-flag" viewBox="0 0 30 20" role="img" aria-label="Drapeau français"><rect width="10" height="20" fill="#002395"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ed2939"/></svg></span><span class="locale-divider" aria-hidden="true">/</span><span class="locale-option ' + (locale === 'en' ? 'is-active' : '') + '" aria-label="English"><svg class="locale-flag" viewBox="0 0 30 20" role="img" aria-label="Union Jack"><rect width="30" height="20" fill="#012169"/><path d="M0 0 30 20M30 0 0 20" stroke="#fff" stroke-width="5"/><path d="M0 0 30 20M30 0 0 20" stroke="#c8102e" stroke-width="2"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="7"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.5"/></svg></span>';
     link.style.cssText = 'position:fixed;top:96px;right:18px;z-index:9998;display:flex;align-items:center;gap:3px;padding:4px 6px;border:1px solid rgba(17,17,17,.14);border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 10px 26px rgba(17,17,17,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:600 10px/1 system-ui,sans-serif;letter-spacing:.08em;color:#111;text-decoration:none';
     link.querySelectorAll('.locale-option').forEach(option => {
-      option.style.cssText = 'padding:6px 7px;border-radius:999px;color:#5c5750;transition:.2s ease';
+      option.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:30px;height:28px;padding:4px;border-radius:999px;color:#5c5750;transition:.2s ease';
+      const flag = option.querySelector('.locale-flag');
+      if (flag) flag.style.cssText = 'display:block;width:23px;height:16px;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.25)';
       if (option.classList.contains('is-active')) {
         option.style.background = '#111';
         option.style.color = '#fff';
